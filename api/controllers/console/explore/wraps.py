@@ -31,8 +31,8 @@ def installed_app_required(view: Callable[Concatenate[InstalledApp, P], R] | Non
                 .where(
                     InstalledApp.id == str(installed_app_id), InstalledApp.tenant_id == current_user.current_tenant_id
                 )
-                .first()
-            )
+                .limit(1)
+            ).first()
 
             if installed_app is None:
                 raise NotFound("Installed app not found")
